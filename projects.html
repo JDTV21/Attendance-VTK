@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Manage Projects</title>
+</head>
+<body>
+  <h2>Site Projects</h2>
+
+  <form id="projectForm">
+    Project Name: <input type="text" id="projectName"><br><br>
+    <button type="submit">Add Project</button>
+  </form>
+
+  <ul id="projectList"></ul>
+
+  <script>
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwOdbhWvUJjAzVlbXDXwqTe8SWCfrWlHnggpAu_Z6atHTbJNiZu5HD-o07O7HSIRInM/exec";
+
+    document.getElementById('projectForm').addEventListener('submit', e => {
+      e.preventDefault();
+      const name = document.getElementById('projectName').value;
+
+      fetch(SCRIPT_URL, {
+        method: "POST",
+        body: JSON.stringify({ action: "addProject", name })
+      })
+      .then(() => alert("Project Added"))
+      .catch(() => alert("Failed"));
+    });
+  </script>
+</body>
+</html>

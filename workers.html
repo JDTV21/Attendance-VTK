@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Manage Workers</title>
+  <script src="assets/qrcode.min.js"></script>
+</head>
+<body>
+  <h2>Worker Management & QR Generator</h2>
+
+  <form id="workerForm">
+    Name: <input type="text" id="name"><br><br>
+    ID: <input type="text" id="id"><br><br>
+    <button type="submit">Add Worker</button>
+  </form>
+
+  <div id="qrcode"></div>
+
+  <script>
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwOdbhWvUJjAzVlbXDXwqTe8SWCfrWlHnggpAu_Z6atHTbJNiZu5HD-o07O7HSIRInM/exec";
+
+    document.getElementById('workerForm').addEventListener('submit', e => {
+      e.preventDefault();
+
+      const name = document.getElementById('name').value;
+      const id = document.getElementById('id').value;
+      const qrJSON = JSON.stringify({ name, id });
+
+      // Show QR
+      document.getElementById('qrcode').innerHTML = "";
+      new QRCode(document.getElementById('qrcode'), qrJSON);
+
+      // Save to sheet
+      fetch(SCRIPT_URL, {
+        method: "POST",
+        body: JSON.stringify({ action: "addWorker", name, id })
+      });
+    });
+  </script>
+</body>
+</html>
